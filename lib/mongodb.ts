@@ -1,4 +1,4 @@
-import { MongoClient } from 'mongodb';
+import {  MongoClient } from 'mongodb';
 
 if (!process.env.MONGODB_URI) {
   throw new Error('Please add your Mongo URI to .env.local');
@@ -6,15 +6,7 @@ if (!process.env.MONGODB_URI) {
 
 const uri: string = process.env.MONGODB_URI;
 
-// Connection options optimized for serverless (Vercel)
-const options = {
-  maxPoolSize: 10, // Maintain up to 10 socket connections
-  serverSelectionTimeoutMS: 5000, // How long to try selecting a server
-  socketTimeoutMS: 45000, // How long to wait for a response
-  connectTimeoutMS: 10000, // How long to wait for initial connection
-  // Important for serverless: don't wait for full connection
-  // This helps with cold starts
-};
+
 
 let client: MongoClient;
 
@@ -25,7 +17,7 @@ const globalWithMongo = global as typeof globalThis & {
 };
 
 if (!globalWithMongo._mongoClientPromise) {
-  client = new MongoClient(uri, options);
+  client = new MongoClient(uri);
   globalWithMongo._mongoClientPromise = client.connect();
 }
 
