@@ -92,10 +92,6 @@ export default function CreateOrderPage() {
 
   const handleNext = () => {
     if (currentStep === 'main') {
-      if (getMainCourses().length === 0) {
-        setError('Please select at least one main course');
-        return;
-      }
       setCurrentStep('side');
       setError(null);
     } else if (currentStep === 'side') {
@@ -207,7 +203,7 @@ export default function CreateOrderPage() {
       return (
         <div>
           <h2 className="text-3xl font-bold mb-6 text-black dark:text-zinc-50 text-center">
-            Step 1: Choose Your Main Course
+            Step 1: Choose Your Main Course (Optional)
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {mainCourses.map((item) => {
@@ -515,26 +511,28 @@ export default function CreateOrderPage() {
           </div>
         )}
 
-        <div className="mb-8">
+        <div className="mb-24 pb-4">
           {renderStepContent()}
         </div>
 
         {/* Navigation Buttons */}
         {currentStep !== 'review' && (
-          <div className="flex justify-between max-w-2xl mx-auto">
-            <button
-              onClick={handleBack}
-              disabled={currentStep === 'main'}
-              className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed"
-            >
-              ← Back
-            </button>
-            <button
-              onClick={handleNext}
-              className="px-6 py-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors font-semibold"
-            >
-              Next →
-            </button>
+          <div className="sticky bottom-0 left-0 right-0 bg-zinc-50 dark:bg-black border-t border-zinc-200 dark:border-zinc-800 py-4 px-4 -mx-4 mt-8">
+            <div className="flex justify-between max-w-2xl mx-auto">
+              <button
+                onClick={handleBack}
+                disabled={currentStep === 'main'}
+                className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed"
+              >
+                ← Back
+              </button>
+              <button
+                onClick={handleNext}
+                className="px-6 py-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors font-semibold"
+              >
+                Next →
+              </button>
+            </div>
           </div>
         )}
       </main>
