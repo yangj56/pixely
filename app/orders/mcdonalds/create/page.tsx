@@ -517,7 +517,7 @@ export default function CreateOrderPage() {
 
         {/* Navigation Buttons */}
         {currentStep !== 'review' && (
-          <div className="sticky bottom-0 left-0 right-0 bg-zinc-50 dark:bg-black border-t border-zinc-200 dark:border-zinc-800 pt-4 px-4 -mx-4 mt-8 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="sticky bottom-0 bg-zinc-50 dark:bg-black border-t border-zinc-200 dark:border-zinc-800 pt-4 px-4 -mx-4 mt-8 safe-bottom">
             <div className="flex justify-between max-w-2xl mx-auto">
               <button
                 onClick={handleBack}
