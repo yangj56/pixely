@@ -190,26 +190,26 @@ export default function MatchGame({ gameMode, onBack }: MatchGameProps) {
   // Show start screen
   if (!gameStarted) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-4">
+      <div className="flex min-h-[100dvh] min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-4 pb-[env(safe-area-inset-bottom)] sm:p-6">
         <div className="text-center max-w-2xl w-full">
-          <h1 className="text-4xl font-bold mb-4 text-black dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-black dark:text-zinc-50">
             Color {gameMode === 'match' ? 'Match' : 'Complement'} Game
           </h1>
-          <p className="text-lg mb-6 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base sm:text-lg mb-4 sm:mb-6 text-zinc-600 dark:text-zinc-400">
             {gameMode === 'match' 
               ? 'Find the color that matches the target color'
               : 'Find the complementary color (opposite on the color wheel)'}
           </p>
-          <div className="flex gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center">
             <button
               onClick={onBack}
-              className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+              className="min-h-[44px] px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 active:scale-[0.98] touch-manipulation"
             >
               Back
             </button>
             <button
               onClick={handleStartGame}
-              className="px-8 py-4 bg-blue-600 text-white text-lg rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+              className="min-h-[44px] px-6 sm:px-8 py-3 sm:py-4 bg-blue-600 text-white text-base sm:text-lg rounded-lg hover:bg-blue-700 active:scale-[0.98] touch-manipulation font-semibold"
             >
               Start Game
             </button>
@@ -222,30 +222,30 @@ export default function MatchGame({ gameMode, onBack }: MatchGameProps) {
   // Show game complete screen
   if (gameComplete) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-4">
+      <div className="flex min-h-[100dvh] min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-4 pb-[env(safe-area-inset-bottom)] sm:p-6">
         <div className="text-center max-w-2xl w-full">
-          <h1 className="text-4xl font-bold mb-4 text-black dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-black dark:text-zinc-50">
             🎉 Congratulations! 🎉
           </h1>
-          <p className="text-xl mb-2 text-zinc-600 dark:text-zinc-400">
+          <p className="text-lg sm:text-xl mb-1 sm:mb-2 text-zinc-600 dark:text-zinc-400">
             You completed all {stage} stages!
           </p>
-          <p className="text-lg mb-4 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base sm:text-lg mb-2 sm:mb-4 text-zinc-600 dark:text-zinc-400">
             Total time: {formatTime(timeTaken)}
           </p>
-          <p className="text-lg mb-6 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base sm:text-lg mb-4 sm:mb-6 text-zinc-600 dark:text-zinc-400">
             Total tries: {tries}
           </p>
-          <div className="flex gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center">
             <button
               onClick={onBack}
-              className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+              className="min-h-[44px] px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 active:scale-[0.98] touch-manipulation"
             >
               Back to Games
             </button>
             <button
               onClick={resetGame}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="min-h-[44px] px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:scale-[0.98] touch-manipulation"
             >
               Play Again
             </button>
@@ -259,82 +259,90 @@ export default function MatchGame({ gameMode, onBack }: MatchGameProps) {
   const isCorrect = selectedOption?.isCorrect;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-4">
+    <div className="flex min-h-[100dvh] min-h-screen items-center justify-center bg-zinc-50 dark:bg-black p-3 sm:p-4 pb-[env(safe-area-inset-bottom)] overflow-auto">
       <main className="w-full max-w-4xl">
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-bold mb-2 text-black dark:text-zinc-50">
+        <div className="text-center mb-3 sm:mb-6">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2 text-black dark:text-zinc-50">
             Color {gameMode === 'match' ? 'Match' : 'Complement'} Game
           </h1>
-          <div className="mb-3">
-            <p className="text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-1">
+          <div className="mb-2 sm:mb-3">
+            <p className="text-lg sm:text-xl md:text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-0.5 sm:mb-1">
               ⏱️ {formatTime(timeTaken)}
             </p>
-            <p className="text-lg text-zinc-600 dark:text-zinc-400">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400">
               Stage {stage} of 10
             </p>
-            <p className="text-md text-zinc-500 dark:text-zinc-500 mt-1">
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-500 mt-0.5 sm:mt-1">
               Tries: {tries}
             </p>
           </div>
         </div>
 
-        <div className="mb-8">
-          <p className="text-lg font-semibold mb-4 text-center text-black dark:text-zinc-50">
+        <div className="mb-4 sm:mb-8">
+          <p className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-center text-black dark:text-zinc-50">
             Target Color:
           </p>
           <div className="flex justify-center">
             <div
-              className="w-48 h-48 rounded-lg border-4 border-gray-300 dark:border-gray-600 shadow-lg"
+              className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-lg border-2 sm:border-4 border-gray-300 dark:border-gray-600 shadow-lg flex-shrink-0"
               style={{ backgroundColor: targetColor }}
             />
           </div>
         </div>
 
-        <div className="mb-6">
-          <p className="text-lg font-semibold mb-4 text-center text-black dark:text-zinc-50">
+        <div className="flex items-center justify-center min-h-[3rem] mb-2 sm:mb-3 text-center">
+          {selectedColorId !== null ? (
+            isCorrect ? (
+              <p className="text-green-600 dark:text-green-400 text-base sm:text-xl font-semibold">
+                ✓ Correct! Moving to next stage...
+              </p>
+            ) : (
+              <p className="text-red-600 dark:text-red-400 text-base sm:text-xl font-semibold">
+                ✗ Wrong! Try again...
+              </p>
+            )
+          ) : (
+            <span className="invisible text-base sm:text-xl font-semibold" aria-hidden="true">
+              ✓
+            </span>
+          )}
+        </div>
+
+        <div className="mb-4 sm:mb-6">
+          <p className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-center text-black dark:text-zinc-50">
             {gameMode === 'match' 
               ? 'Find the matching color:' 
               : 'Find the complementary color:'}
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto">
             {colorOptions.map((option) => {
               const isSelected = selectedColorId === option.id;
               const showCorrect = isSelected && option.isCorrect;
               const showWrong = isSelected && !option.isCorrect;
+              const circleCorrect = selectedColorId !== null && !isCorrect && option.isCorrect;
 
               return (
                 <button
                   key={option.id}
                   onClick={() => handleColorSelect(option.id)}
                   disabled={selectedColorId !== null}
-                  className={`aspect-square rounded-lg border-4 transition-all duration-200 disabled:cursor-not-allowed ${
+                  className={`min-h-[44px] aspect-square rounded-lg border-2 sm:border-4 transition-all duration-200 disabled:cursor-not-allowed touch-manipulation active:scale-[0.98] ${
                     showCorrect
-                      ? 'border-green-500 shadow-lg scale-110'
+                      ? 'border-white shadow-lg scale-105 sm:scale-110'
                       : showWrong
-                      ? 'border-red-500 opacity-50'
+                      ? 'border-black'
                       : 'border-gray-300 dark:border-gray-600'
                   }`}
-                  style={{ backgroundColor: option.color }}
+                  style={{
+                    backgroundColor: option.color,
+                    ...(circleCorrect && { boxShadow: '0 0 0 3px #fff' }),
+                  }}
                   aria-label={option.isCorrect ? 'Correct answer' : 'Wrong answer'}
                 />
               );
             })}
           </div>
         </div>
-
-        {selectedColorId !== null && (
-          <div className="text-center">
-            {isCorrect ? (
-              <p className="text-green-600 dark:text-green-400 text-xl font-semibold">
-                ✓ Correct! Moving to next stage...
-              </p>
-            ) : (
-              <p className="text-red-600 dark:text-red-400 text-xl font-semibold">
-                ✗ Wrong! Try again...
-              </p>
-            )}
-          </div>
-        )}
       </main>
     </div>
   );
